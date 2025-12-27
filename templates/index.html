@@ -5,11 +5,56 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<h2>Maintenance Board</h2>
+<h1>Maintenance Board</h1>
 
-<a href="/add-request">+ New Request</a>
-<a href="/equipment">Equipment</a>
+<a href="/add-request">+ New Request</a> |
+<a href="/equipment">Equipment</a> |
 <a href="/teams">Teams</a>
 
+<hr>
+
+<div class="board">
+
+  <div class="column">
+    <h3>New</h3>
+    {% for r in requests if r.status == "New" %}
+      <div class="card">
+        <b>{{r.subject}}</b><br>
+        {{r.equipment}} | {{r.team}}
+        <br><a href="/update/{{loop.index0}}/In Progress">Start</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="column">
+    <h3>In Progress</h3>
+    {% for r in requests if r.status == "In Progress" %}
+      <div class="card progress">
+        <b>{{r.subject}}</b><br>
+        <a href="/update/{{loop.index0}}/Repaired">Mark Repaired</a> |
+        <a href="/update/{{loop.index0}}/Scrap">Scrap</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="column">
+    <h3>Repaired</h3>
+    {% for r in requests if r.status == "Repaired" %}
+      <div class="card done">
+        <b>{{r.subject}}</b> ✔
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="column">
+    <h3>Scrap</h3>
+    {% for r in requests if r.status == "Scrap" %}
+      <div class="card scrap">
+        <b>{{r.subject}}</b>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
 </body>
 </html>
